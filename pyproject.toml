@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quanticdata-subdomain-finder"
+version = "0.1.0"
+description = "Subdomain finder for Python and the command line: every hostname of a domain found in Certificate Transparency logs, with certificate count, first and last seen and issuers, or one row per certificate with its validity, as JSON or CSV. Free and open source, passive, no wordlists; sign in with your QuanticData account."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "QuanticData", email = "hello@quanticdata.io" }]
+keywords = ["subdomain-finder", "subdomain-enumeration", "subdomain-scanner", "subdomains", "certificate-transparency", "ct-logs", "ssl-certificates", "tls-certificates", "osint", "recon", "reconnaissance", "attack-surface"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.3"]
+
+[project.scripts]
+subdomain-finder = "quanticdata_subdomain_finder.__main__:run"
+
+[project.urls]
+Homepage = "https://quanticdata.io/collectors/certificate-transparency-api/?utm_source=github&utm_medium=pypi&utm_campaign=subdomain-finder"
+Documentation = "https://quanticdata.io/docs/"
+Source = "https://github.com/quantumproxies/subdomain-finder"
+Issues = "https://github.com/quantumproxies/subdomain-finder/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"quanticdata_subdomain_finder" = ["spec.json", "py.typed"]

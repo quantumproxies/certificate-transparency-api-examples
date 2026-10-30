@@ -1,0 +1,53 @@
+{
+ "run_id": "cmvkshp4c0u8641o5obbq7pge",
+ "slug": "certificate_transparency",
+ "version": "1.1.1",
+ "status": "done",
+ "input": {
+  "domain": "quanticdata.io",
+  "output": "subdomains",
+  "max_results": 3
+ },
+ "count": 3,
+ "partial": false,
+ "finished_at": "2026-10-23T09:50:41.470Z",
+ "results": [
+  {
+   "rank": 1,
+   "domain": "quanticdata.io",
+   "issuers": [
+    "Google Trust Services",
+    "Let's Encrypt"
+   ],
+   "last_seen": "2026-09-24T07:27:22Z",
+   "subdomain": "*.quanticdata.io",
+   "first_seen": "2026-07-25T22:36:09Z",
+   "certificates": 4
+  },
+  {
+   "rank": 2,
+   "domain": "quanticdata.io",
+   "issuers": [
+    "GoDaddy",
+    "Google Trust Services",
+    "Let's Encrypt"
+   ],
+   "last_seen": "2026-09-24T07:27:22Z",
+   "subdomain": "quanticdata.io",
+   "first_seen": "2026-07-25T22:36:09Z",
+   "certificates": 5
+  },
+  {
+   "rank": 3,
+   "domain": "quanticdata.io",
+   "issuers": [
+    "GoDaddy"
+   ],
+   "last_seen": "2026-07-25T23:19:48Z",
+   "subdomain": "www.quanticdata.io",
+   "first_seen": "2026-07-25T23:19:48Z",
+   "certificates": 1
+  }
+ ],
+ "_note": "Real run of 2026-10-23 on our own domain in subdomains mode (the logs hold 5 certificates for it). All three rows kept as delivered."
+}

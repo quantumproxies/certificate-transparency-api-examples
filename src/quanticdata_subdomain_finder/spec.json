@@ -1,0 +1,75 @@
+{
+ "cli": "subdomain-finder",
+ "name": "Subdomain Finder",
+ "version": "0.1.0",
+ "description": "Subdomain finder for Python and the command line: every hostname of a domain found in Certificate Transparency logs, with certificate count, first and last seen and issuers, or one row per certificate with its validity, as JSON or CSV. Free and open source, passive, no wordlists; sign in with your QuanticData account.",
+ "links": {
+  "repo": "https://github.com/quantumproxies/subdomain-finder",
+  "page": "https://quanticdata.io/collectors/certificate-transparency-api/?utm_source=github&utm_medium=cli&utm_campaign=subdomain-finder",
+  "billing": "https://app.quanticdata.io/billing?utm_source=github&utm_medium=cli&utm_campaign=subdomain-finder",
+  "pricing": "https://quanticdata.io/pricing/?utm_source=github&utm_medium=cli&utm_campaign=subdomain-finder"
+ },
+ "commands": [
+  {
+   "name": "subdomains",
+   "collector": "certificate_transparency",
+   "method": "subdomains",
+   "help": "subdomains and certificates of a domain from Certificate Transparency logs",
+   "description": "Hostnames and certificates of a domain from Certificate Transparency logs. With --output-field subdomains you get one row per distinct hostname, with how many certificates name it, first and last seen and the issuing authorities; the default, certificates, gives one row per certificate with its DNS names, issuer and validity.",
+   "positional": "domain",
+   "positional_is_list": false,
+   "positional_optional": false,
+   "columns": [
+    "rank",
+    "subdomain",
+    "certificates",
+    "first_seen",
+    "last_seen",
+    "dns_names",
+    "issuer",
+    "not_after"
+   ],
+   "sample": "certificate_transparency",
+   "inputs": [
+    {
+     "name": "domain",
+     "type": "string",
+     "required": true,
+     "description": "Bare domain, e.g. quanticdata.io.",
+     "arg": "domain"
+    },
+    {
+     "name": "output",
+     "type": "string",
+     "required": false,
+     "description": "subdomains: one row per distinct hostname. certificates (the default): one row per certificate.",
+     "enum": [
+      "certificates",
+      "subdomains"
+     ],
+     "default": "subdomains",
+     "tool_default": true,
+     "arg": "output_field"
+    },
+    {
+     "name": "include_subdomains",
+     "type": "boolean",
+     "required": false,
+     "description": "Also read the certificates issued for names under the domain, wildcards included (default on).",
+     "default": true,
+     "arg": "include_subdomains"
+    },
+    {
+     "name": "max_results",
+     "type": "integer",
+     "required": false,
+     "description": "How many records to deliver at most (1–500). You pay only for delivered records.",
+     "min": 1,
+     "max": 500,
+     "default": 50,
+     "arg": "max_results"
+    }
+   ]
+  }
+ ]
+}
